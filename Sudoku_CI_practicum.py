@@ -63,7 +63,7 @@ for sudoku in sudokus:
                         sudoku[rij][kolom] = ontbrekend[index] # vul lege vakje met cijfer op huidige positie in de lijst
                         index += 1 # volgende cijfer uit de lijst
 
-def evalueer_score(sudoku):
+def evalueer_hele_sudoku(sudoku):
     fouten = 0
     for rij in range(9):
         aantal_niet_dubbele = set(sudoku[rij])
@@ -76,5 +76,5 @@ def evalueer_score(sudoku):
     return fouten
 
 
-def Hillclimb(sudoku, gefixeerd, max_iter_zonder_verbetering=100, max_iter=100000): 
+def hillclimb(sudoku, gefixeerd, max_iter_zonder_verbetering=100, max_iter=100000): 
     t_new = 
