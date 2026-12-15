@@ -76,5 +76,19 @@ def evalueer_hele_sudoku(sudoku):
     return fouten
 
 
+def vrije_vakken_in_blok(gefixeerd, blokrij, blokkolom):
+    """Voor niet-gefixeerde vakken in een blok"""
+    beginrij = blokrij * 3
+    beginkolom = blokkolom * 3
+    vrije = []
+
+    for r in range(beginrij, beginrij + 3):
+        for k in range(beginkolom, beginkolom + 3):
+            if not gefixeerd[r][k]:
+                vrije.append((r, k))
+
+    return vrije
+
+
 def hillclimb(sudoku, gefixeerd, max_iter_zonder_verbetering=100, max_iter=100000): 
     t_new = 
