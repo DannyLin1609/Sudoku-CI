@@ -1,6 +1,6 @@
 import random
 
-# Sudoku inlezen
+# Sudokus inlezen
 sudokus = []
 
 with open("Sudoku_puzzels_2627.txt", "r") as bestand:
