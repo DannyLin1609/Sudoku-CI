@@ -76,6 +76,32 @@ def evalueer_hele_sudoku(sudoku):
     return fouten
 
 
+def evalueer_rij(sudoku, rij):
+    aantal_niet_dubbele = set(sudoku[rij])
+    fouten += 9 - len(aantal_niet_dubbele)
+
+    return fouten
+
+
+def evalueer_kolom(sudoku, rij):
+    aantal_niet_dubbele = set(sudoku[rij][kolom] for rij in range(9))
+    fouten += 9 - len(aantal_niet_dubbele)
+
+    return fouten
+
+
+def evalueer_betrokken(sudoku, rij1, kolom1, rij2, kolom2):
+    fouten = 0
+
+    for rij in set([rij1, rij2]):
+        fouten += evalueer_rij(sudoku, rij)
+    
+    for kolom in set([kolom1, kolom2]):
+        fouten += evalueer_kolom(sudoku, kolom)
+
+    return fouten
+
+
 def vrije_vakken_in_blok(gefixeerd, blokrij, blokkolom):
     """Voor niet-gefixeerde vakken in een blok"""
     beginrij = blokrij * 3
