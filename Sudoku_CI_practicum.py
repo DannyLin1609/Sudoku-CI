@@ -63,5 +63,5 @@ for sudoku in sudokus:
                         sudoku[rij][kolom] = ontbrekend[index] # vul lege vakje met cijfer op huidige positie in de lijst
                         index += 1 # volgende cijfer uit de lijst
 
-Hillclimb(h, t): 
+def Hillclimb(h, t): 
     t_new = 
