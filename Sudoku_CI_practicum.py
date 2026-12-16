@@ -118,3 +118,13 @@ def vrije_vakken_in_blok(gefixeerd, blokrij, blokkolom):
 
 def hillclimb(sudoku, gefixeerd, max_iter_zonder_verbetering=100, max_iter=100000): 
     t_new = 
+
+
+
+for nummer in range(len(sudokus)):
+    print("Sudoku", nummer + 1)
+
+    for rij in sudokus[nummer]:
+        print(rij)
+
+    print()
