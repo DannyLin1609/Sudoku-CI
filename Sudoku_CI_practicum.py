@@ -117,7 +117,66 @@ def vrije_vakken_in_blok(gefixeerd, blokrij, blokkolom):
 
 
 def hillclimb(sudoku, gefixeerd, max_iter_zonder_verbetering=100, max_iter=100000): 
-    t_new = 
+    score = evalueer_hele_sudoku(sudoku)
+    iteraties_zonder_verbetering = 0
+
+    for iteratie in range(max_iter):
+        if score == 0:
+            break
+        
+        # kies willekeurig 3x3 blok
+        blokrij = random.randrange(3)
+        blokkolom = random.randrange(3)
+
+        vrije = vrije_vakken_in_blok(gefixeerd, blokrij, blokkolom)
+
+        beste_score = score
+        beste_swap = None 
+
+        for i in range(len(vrije)):
+            for j in range(i + 1, len(vrije)):
+                rij1, kolom1 = vrije[i]
+                rij2, kolom2 = vrije[j]
+
+                # verwissel twee cijfers
+                sudoku[rij1][kolom1], sudoku[rij2][kolom2] = sudoku[rij2][kolom2], sudoku[rij1][kolom1]
+
+                # bereken nieuwe score
+                nieuwe_score = evalueer_hele_sudoku(sudoku)
+
+                # zet swap terug
+                sudoku[rij1][kolom1], sudoku[rij2][kolom2] = sudoku[rij2][kolom2], sudoku[rij1][kolom1]
+
+                # bewaar beste swap
+                if nieuwe_score < beste_score:
+                    beste_score = nieuwe_score
+                    beste_swap = (rij1, kolom1, rij2, kolom2)
+                
+                elif nieuwe_score == beste_score and beste_swap is None:
+                    beste_swap = (rij1, kolom1, rij2, kolom2)
+
+        # stop als er geen mogelijke swap is    
+        if beste_swap is None:
+            break
+
+        # voer beste swap uit
+        rij1, kolom1, rij2, kolom2 = beste_swap
+
+        sudoku[rij1][kolom1], sudoku[rij2][kolom2] = sudoku[rij2][kolom2], sudoku[rij1][kolom1]
+
+        # controleer of er verbetering is
+        if beste_score < score:
+            iteraties_zonder_verbetering = 0
+        else:
+            iteraties_zonder_verbetering += 1
+
+        score = beste_score
+
+        # stop als er te lang geen verbetering is
+        if iteraties_zonder_verbetering >= max_iter_zonder_verbetering:
+            break
+
+    return sudoku, score
 
 
 
