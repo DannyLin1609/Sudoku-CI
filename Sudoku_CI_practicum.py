@@ -78,14 +78,14 @@ def evalueer_hele_sudoku(sudoku):
 
 def evalueer_rij(sudoku, rij):
     aantal_niet_dubbele = set(sudoku[rij])
-    fouten += 9 - len(aantal_niet_dubbele)
+    fouten = 9 - len(aantal_niet_dubbele)
 
     return fouten
 
 
 def evalueer_kolom(sudoku, rij):
     aantal_niet_dubbele = set(sudoku[rij][kolom] for rij in range(9))
-    fouten += 9 - len(aantal_niet_dubbele)
+    fouten = 9 - len(aantal_niet_dubbele)
 
     return fouten
 
