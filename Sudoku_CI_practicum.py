@@ -78,16 +78,12 @@ def evalueer_hele_sudoku(sudoku):
 
 def evalueer_rij(sudoku, rij):
     aantal_niet_dubbele = set(sudoku[rij])
-    fouten = 9 - len(aantal_niet_dubbele)
-
-    return fouten
+    return 9 - len(aantal_niet_dubbele)
 
 
 def evalueer_kolom(sudoku, rij):
     aantal_niet_dubbele = set(sudoku[rij][kolom] for rij in range(9))
-    fouten = 9 - len(aantal_niet_dubbele)
-
-    return fouten
+    return 9 - len(aantal_niet_dubbele)
 
 
 def evalueer_betrokken(sudoku, rij1, kolom1, rij2, kolom2):
@@ -118,9 +114,10 @@ def vrije_vakken_in_blok(gefixeerd, blokrij, blokkolom):
 
 def hillclimb(sudoku, gefixeerd, max_iter_zonder_verbetering=100, max_iter=100000): 
     score = evalueer_hele_sudoku(sudoku)
-    iteraties_zonder_verbetering = 0
-
-    for iteratie in range(max_iter):
+    iter_zonder_verbetering = 0
+    random_walk = False
+    
+    for iter in range(max_iter):
         if score == 0:
             break
         
@@ -166,18 +163,23 @@ def hillclimb(sudoku, gefixeerd, max_iter_zonder_verbetering=100, max_iter=10000
 
         # controleer of er verbetering is
         if beste_score < score:
-            iteraties_zonder_verbetering = 0
+            iter_zonder_verbetering = 0
         else:
-            iteraties_zonder_verbetering += 1
+            iter_zonder_verbetering += 1
 
         score = beste_score
 
         # stop als er te lang geen verbetering is
-        if iteraties_zonder_verbetering >= max_iter_zonder_verbetering:
+        if iter_zonder_verbetering >= max_iter_zonder_verbetering:
+            random_walk = True
             break
 
     return sudoku, score
 
+def do_random_walk(sudoku, score, random_walk):
+    if random_walk == True:
+        
+    
 
 
 for nummer in range(len(sudokus)):
