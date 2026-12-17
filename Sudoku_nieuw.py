@@ -437,3 +437,5 @@ for nummer, oorspronkelijke_sudoku in enumerate(sudokus, start=1):
         print("Sudoku succesvol opgelost!")
     else:
         print("Geen oplossing gevonden binnen de ingestelde limieten.")
+
+    print()
