@@ -5,6 +5,7 @@ import time
 
 # Sudokus inlezen
 def lees_sudokus(bestandsnaam):
+    """Leest een tekstbestand in en returnt een lijst van 9x9 sudokus"""
 
     cijfers = []
 
@@ -42,6 +43,7 @@ def lees_sudokus(bestandsnaam):
 
 # Sudoku kopieren
 def kopieer_sudoku(sudoku):
+    """"Maakt een kopie van een 9x9 sudoku en returnt deze gekopieerde lijst"""
 
     kopie = []
 
@@ -53,7 +55,8 @@ def kopieer_sudoku(sudoku):
 
 # Begintoestand maken
 def maak_begin_sudoku(sudoku):
-
+    """Vult lege vakjes per 3x3-blok willekeurig aan en returnt een tuple van de sudoku en matrix met gefixeerde vakjes"""
+    
     sudoku = kopieer_sudoku(sudoku)
 
     # Houd bij welke vakjes oorspronkelijk ingevuld waren
@@ -108,10 +111,10 @@ def maak_begin_sudoku(sudoku):
 
 # Evaluatiefunctie
 def evalueer_rij(sudoku, rij):
-
+     """Telt hoeveel cijfers van 1 t/m 9 ontbreken in een geselecteerde rij en returnt deze score"""
+    
     score = 0
 
-    # Tel hoeveel cijfers ontbreken in deze rij
     for cijfer in range(1, 10):
 
         if cijfer not in sudoku[rij]:
@@ -121,10 +124,10 @@ def evalueer_rij(sudoku, rij):
 
 
 def evalueer_kolom(sudoku, kolom):
-
+    """Telt hoeveel cijfers van 1 t/m 9 ontbreken in een geselecteerde kolom en returnt deze score"""
+    
     score = 0
-
-    # Tel hoeveel cijfers ontbreken in deze kolom
+    
     for cijfer in range(1, 10):
 
         aanwezig = False
@@ -141,7 +144,7 @@ def evalueer_kolom(sudoku, kolom):
 
 
 def evalueer_sudoku(sudoku):
-
+    """"Berekent het totaal aantal ontbrekende cijfers van alle rijen en kolommen door middel van evalueer_rij en evalueer_kolom en returnt deze score"""
     score = 0
 
     # Tel de ontbrekende cijfers in alle rijen
@@ -155,9 +158,8 @@ def evalueer_sudoku(sudoku):
     return score
 
 
-# Mogelijke swaps maken
 def maak_swaps(gefixeerd):
-
+    """Maakt alle mogelijke paren van vrije vakjes per 3x3-blok voor alle mogelijke swaps en returnt een lijst van 9 swaplijsten."""
     swaps_per_blok = []
 
     for blokrij in range(3):
@@ -191,9 +193,8 @@ def maak_swaps(gefixeerd):
     return swaps_per_blok
 
 
-# Score na swap berekenen
 def score_na_swap(sudoku, huidige_score, vakje1, vakje2):
-
+    """Berekent de score na een tijdelijke swap van twee vakjes en returnt de nieuwe totale score"""
     rij1, kolom1 = vakje1
     rij2, kolom2 = vakje2
 
@@ -235,9 +236,9 @@ def score_na_swap(sudoku, huidige_score, vakje1, vakje2):
     return huidige_score - oude_score + nieuwe_score
 
 
-# Een swap uitvoeren
-def voer_swap_uit(sudoku, vakje1, vakje2):
 
+def voer_swap_uit(sudoku, vakje1, vakje2):
+     """Verwisselt de waarden van twee vakjes in de sudoku en returnt None"""
     rij1, kolom1 = vakje1
     rij2, kolom2 = vakje2
 
@@ -245,7 +246,8 @@ def voer_swap_uit(sudoku, vakje1, vakje2):
 
 
 def hill_climbing(sudoku, swaps_per_blok, max_plateau_stappen):
-
+    """Verbetert de sudoku met swaps per blok en returnt een tuple van de sudoku, huidige score en het aantal stappen"""
+    
     huidige_score = evalueer_sudoku(sudoku)
 
     plateau_stappen = 0
@@ -258,7 +260,7 @@ def hill_climbing(sudoku, swaps_per_blok, max_plateau_stappen):
 
         mogelijke_swaps = swaps_per_blok[blok]
 
-        # Als er geen mogelijke swaps zijn, ga verder
+        # Verdergaan als er geen mogelijke swaps zijn
         if len(mogelijke_swaps) == 0:
             plateau_stappen += 1
             aantal_stappen += 1
@@ -309,7 +311,8 @@ def hill_climbing(sudoku, swaps_per_blok, max_plateau_stappen):
 
 
 def random_walk(sudoku, swaps_per_blok, S):
-
+    """Voert S willekeurige swaps uit binnen 3x3 blokken en returnt de aangepaste sudoku als lijst"""
+    
     # Zoek welke blokken minstens een mogelijke swap hebben
     mogelijke_blokken = []
 
@@ -337,7 +340,8 @@ def random_walk(sudoku, swaps_per_blok, S):
 
 
 def iterated_local_search(sudoku, gefixeerd, S, max_herstarts, max_plateau_stappen):
-
+    """Combineert hill climbing en random walk en returnt een tuple van de beste toestand, beste score en totaal aantal stappen en herstarts"""
+    
     swaps_per_blok = maak_swaps(gefixeerd)
 
     # Begin met hill-climbing
@@ -376,7 +380,7 @@ def iterated_local_search(sudoku, gefixeerd, S, max_herstarts, max_plateau_stapp
 
 
 def print_sudoku(sudoku):
-
+    """Print een 9x9 sodoku in een overzichtelijk sudoku formaat"""
     for rij in range(9):
 
         if rij % 3 == 0 and rij != 0:
