@@ -3,7 +3,6 @@ import random
 import time
 
 
-# Sudokus inlezen
 def lees_sudokus(bestandsnaam):
     """Leest een tekstbestand in en returnt een lijst van 9x9 sudokus"""
 
@@ -12,7 +11,7 @@ def lees_sudokus(bestandsnaam):
     with open(bestandsnaam, "r") as bestand:
         for regel in bestand:
 
-            # Sla de regels met Grid-nummers over
+            # Sla de regels met Gridnummers over
             if regel.strip().startswith("Grid"):
                 continue
 
@@ -23,7 +22,7 @@ def lees_sudokus(bestandsnaam):
 
     sudokus = []
 
-    # Iedere Sudoku bestaat uit 81 cijfers
+    # Iedere sudoku bestaat uit 81 cijfers
     for begin in range(0, len(cijfers), 81):
 
         if len(cijfers[begin:begin + 81]) != 81:
@@ -41,7 +40,6 @@ def lees_sudokus(bestandsnaam):
     return sudokus
 
 
-# Sudoku kopieren
 def kopieer_sudoku(sudoku):
     """"Maakt een kopie van een 9x9 sudoku en returnt deze gekopieerde lijst"""
 
